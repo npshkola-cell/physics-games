@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Експедиція №008 — Квиток у світ теплових явищ</title>
+<style>
+:root{--navy:#12385b;--blue:#1687c9;--sky:#e7f5ff;--cream:#fff8e8;--orange:#f26b21;--gold:#f6bd45;--ink:#18334d;--green:#198754;--red:#c0392b}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#d8efff,#fef4d9);font-family:Arial,Helvetica,sans-serif;color:var(--ink);line-height:1.45}
+.wrap{max-width:1050px;margin:22px auto;padding:0 14px}
+.ticket{background:var(--cream);border:4px solid #f3a83b;border-radius:26px;overflow:hidden;box-shadow:0 12px 35px #16486b2b}
+.hero{position:relative;padding:28px 30px 22px;background:linear-gradient(120deg,#bfe8ff,#f8fbff 58%,#ffdfa0);border-bottom:3px dashed #e8a33c}
+.eyebrow{font-weight:800;letter-spacing:2px;color:#17608d;font-size:.85rem}.hero h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.02;margin:8px 0;color:var(--navy);text-transform:uppercase}.hero h1 span{color:#e45620;display:block}.subtitle{font-weight:700;background:var(--navy);color:white;display:inline-block;padding:7px 15px;border-radius:20px;margin-top:8px}
+.balloon{position:absolute;right:30px;top:22px;font-size:76px;filter:drop-shadow(0 5px 2px #4b779955)}
+.student{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin-top:22px}.student label{font-size:.8rem;font-weight:800;color:#244a68}.student input{width:100%;border:0;border-bottom:2px solid #7b9ab1;background:transparent;padding:8px 4px;font-size:1rem;outline:none}
+.route{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 22px;background:#fff2d6;border-bottom:1px solid #f1d39b;font-weight:900}.route .point{background:var(--orange);color:white;padding:9px 16px;border-radius:30px}.route .dest{background:#087d9b;color:white;padding:9px 16px;border-radius:30px}.route .plane{font-size:28px}
+main{padding:20px;display:grid;gap:17px}
+.station{background:#fff;border:2px solid #e9bd72;border-radius:18px;overflow:hidden}
+.station-head{display:flex;align-items:center;gap:10px;background:var(--navy);color:white;padding:11px 16px;font-weight:900;font-size:1.05rem}.pin{background:var(--orange);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none}
+.station-body{padding:16px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}.formula{background:#fff4d9;border:2px dashed #f08a46;border-radius:14px;padding:13px;text-align:center;font-size:1.2rem;font-weight:800}.formula small{display:block;font-size:.85rem;font-weight:500;margin-top:5px}
+.question{padding:12px 0;border-bottom:1px solid #e4edf4}.question:last-child{border:0}.question p{margin:0 0 9px;font-weight:700}.opts{display:flex;flex-wrap:wrap;gap:8px}.opts label{background:#edf7ff;border:1px solid #c6e4f7;border-radius:10px;padding:7px 10px;cursor:pointer}.opts input{accent-color:var(--blue)}
+select,input.answer{padding:9px;border:1.5px solid #9fc6df;border-radius:9px;background:#f5fbff;font-size:1rem;max-width:100%}
+.answer{width:150px}.unit{font-weight:700;color:#45657e}
+.level{display:inline-block;padding:4px 10px;border-radius:15px;background:#fff0d2;color:#a44a0c;font-size:.78rem;font-weight:900;margin-bottom:7px}
+.workarea{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:10px}.workarea div{background:#eaf6ff;border-radius:10px;padding:10px;min-height:58px}.workarea strong{display:block;font-size:.8rem;color:#315a78;margin-bottom:4px}
+.hint{margin-top:8px}.hint summary{cursor:pointer;color:#126da5;font-weight:700}.hint p{background:#eef8ff;border-left:3px solid var(--blue);padding:8px 10px;margin:6px 0;border-radius:5px}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}.btn{border:0;border-radius:12px;padding:11px 16px;font-weight:800;cursor:pointer;background:var(--blue);color:white;font-size:.95rem}.btn:hover{filter:brightness(.94)}.btn.secondary{background:#e8f2f8;color:var(--navy);border:1px solid #b6d2e3}.btn.orange{background:var(--orange)}.feedback{font-weight:700;margin-top:9px;min-height:24px}.good{color:var(--green)}.bad{color:var(--red)}
+.scorebar{background:#e9f5fc;border-radius:14px;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.score{font-size:1.5rem;font-weight:900;color:var(--navy)}.progress{height:10px;background:#d0e3ef;border-radius:10px;overflow:hidden;margin-top:7px}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#20a4d8,#25a36a);transition:width .3s}
+.final{background:linear-gradient(120deg,#fff4d8,#e5f6ff);border:2px solid #e5b45d;border-radius:17px;padding:17px}.final h2{margin:0 0 8px;color:var(--navy)}
+footer{text-align:center;background:#12385b;color:white;padding:15px;font-weight:800;letter-spacing:1px}
+#certificate{display:none;background:#fffdf5;border:12px double #d99a34;padding:35px;text-align:center;color:#173a59;margin-top:18px;min-height:400px}
+#certificate h2{font-size:2.2rem;color:#c95b1c;margin:10px}#certificate .seal{font-size:50px}#certificate .cert-name{font-size:1.8rem;font-weight:900;border-bottom:2px solid #c99b43;display:inline-block;padding:8px 30px;margin:15px}
+.teacher{background:#f3f8fb;border:1px solid #c5dce9;border-radius:14px;padding:14px}.teacher summary{font-weight:900;cursor:pointer;color:var(--navy)}
+.small{font-size:.85rem;color:#557086}
+@media(max-width:700px){.student,.cols{grid-template-columns:1fr}.balloon{font-size:48px;right:15px}.hero{padding:22px 18px}.hero h1{max-width:78%}.route{font-size:.8rem;padding:10px}.workarea{grid-template-columns:1fr}main{padding:12px}}
+@media print{body{background:white}.wrap{margin:0;max-width:none;padding:0}.ticket, .teacher,.actions,.no-print{display:none!important}#certificate{display:block!important;margin:0;border:12px double #b88731;page-break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="ticket">
+<header class="hero">
+<div class="eyebrow">✦ ФІЗИЧНА ЕКСПЕДИЦІЯ № 008 ✦</div>
+<div class="balloon" aria-hidden="true">🎈</div>
+<h1>Квиток у світ <span>теплових явищ</span></h1>
+<div class="subtitle">Маршрут: від гарячого до холодного</div>
+<div class="student">
+<label>Пасажир(ка):<input id="studentName" placeholder="Прізвище та ім’я" autocomplete="name"></label>
+<label>Клас:<input id="studentClass" placeholder="8-А"></label>
+<label>Дата:<input id="workDate" type="date"></label>
+</div>
+</header>
+<div class="route"><span class="point">📍 СТАРТ: ТЕПЛО</span><span class="plane">✈ · · · · ·</span><span class="dest">🏁 ФІНІШ: РІВНОВАГА</span></div>
+<main>
+<div class="scorebar">
+<div><strong>Прогрес експедиції</strong><div class="progress"><span id="progressFill"></span></div></div>
+<div class="score"><span id="scoreNow">0</span> / 12 балів</div>
+<div><strong id="gradeNow">Оцінка: —</strong><div class="small">12-бальна шкала</div></div>
+</div>
+
+<section class="station" id="s1">
+<div class="station-head"><span class="pin">1</span> СТАНЦІЯ 1 — КОНТРОЛЬ ПОСАДКИ</div>
+<div class="station-body">
+<div class="cols">
+<div><p><strong>Пригадай головне!</strong> У замкненій системі без втрат енергії теплота, отримана холоднішими тілами, дорівнює теплоті, відданій гарячішими тілами.</p>
+<div class="formula">Q<sub>віддана</sub> + Q<sub>отримана</sub> = 0<small>Для нагрівання або охолодження: Q = cmΔt</small></div></div>
+<div><strong>Перевір, чи готовий(а) до подорожі.</strong>
+<div class="question"><p>1. Яке тіло під час теплообміну віддає теплоту?</p><div class="opts">
+<label><input type="radio" name="q1" value="a"> Холодніше</label><label><input type="radio" name="q1" value="b"> Гарячіше</label><label><input type="radio" name="q1" value="c"> Будь-яке навмання</label></div></div>
+<div class="question"><p>2. Коли припиняється теплообмін між тілами?</p><div class="opts">
+<label><input type="radio" name="q2" value="a"> За однакової температури</label><label><input type="radio" name="q2" value="b"> За різної температури</label><label><input type="radio" name="q2" value="c"> Коли зникає маса</label></div></div>
+<div class="question"><p>3. Яка одиниця питомої теплоємності?</p><div class="opts">
+<label><input type="radio" name="q3" value="a"> Дж/кг</label><label><input type="radio" name="q3" value="b"> Дж/(кг·°C)</label><label><input type="radio" name="q3" value="c"> кг/°C</label></div></div>
+</div>
+<details class="hint"><summary>💡 Підказка до станції 1</summary><p>Теплота самочинно передається від тіла з вищою температурою до тіла з нижчою. У стані теплової рівноваги температури однакові.</p></details>
+<div class="actions"><button class="btn" onclick="checkS1()">Перевірити станцію 1</button></div><div class="feedback" id="fb1" aria-live="polite"></div>
+</div></section>
+
+<section class="station" id="s2">
+<div class="station-head"><span class="pin">2</span> СТАНЦІЯ 2 — РОЗПІЗНАЙ СИТУАЦІЮ</div>
+<div class="station-body">
+<p><strong>Завдання 4.</strong> Визнач, які тіла віддають, а які отримують теплоту під час описаних процесів. За кожну правильну відповідь — частина 2 балів.</p>
+<div class="question"><p>Гаряча вода температурою 80 °C, яку змішують із холодною водою температурою 20 °C:</p><select id="s2a"><option value="">Обери відповідь…</option><option value="give">Віддає теплоту</option><option value="take">Отримує теплоту</option></select></div>
+<div class="question"><p>Холодна вода температурою 20 °C:</p><select id="s2b"><option value="">Обери відповідь…</option><option value="give">Віддає теплоту</option><option value="take">Отримує теплоту</option></select></div>
+<div class="question"><p>Металева ложка, яку опустили в гарячий чай і яка нагрівається:</p><select id="s2c"><option value="">Обери відповідь…</option><option value="give">Віддає теплоту</option><option value="take">Отримує теплоту</option></select></div>
+<div class="question"><p><strong>Завдання 5.</strong> Доповни речення: у замкненій системі алгебраїчна сума кількостей теплоти дорівнює</p><input class="answer" id="s2d" placeholder="Введи число"><span class="unit"> Дж</span></div>
+<details class="hint"><summary>💡 Підказка до станції 2</summary><p>Гаряче тіло охолоджується й віддає енергію. Холодніше тіло нагрівається й отримує енергію. Алгебраїчна сума враховує знаки «+» і «−».</p></details>
+<div class="actions"><button class="btn" onclick="checkS2()">Перевірити станцію 2</button></div><div class="feedback" id="fb2" aria-live="polite"></div>
+</div></section>
+
+<section class="station" id="s3">
+<div class="station-head"><span class="pin">3</span> СТАНЦІЯ 3 — МАРШРУТ РОЗРАХУНКІВ</div>
+<div class="station-body">
+<div class="cols">
+<div>
+<span class="level">БАЗОВИЙ РІВЕНЬ · 2 бали</span>
+<p><strong>Завдання 6.</strong> Змішали 200 г води температурою 80 °C і 200 г води температурою 20 °C. Втратами теплоти знехтуй. Визнач кінцеву температуру суміші.</p>
+<p>Відповідь: <input class="answer" id="s3a" type="number" step="any" placeholder="°C"> <span class="unit">°C</span></p>
+<details class="hint"><summary>💡 Підказка</summary><p>Маси однакові, речовина однакова. Кінцева температура буде посередині між початковими температурами.</p></details>
+</div>
+<div>
+<span class="level">СЕРЕДНІЙ РІВЕНЬ · 3 бали</span>
+<p><strong>Завдання 7.</strong> У воду масою 300 г за температури 20 °C занурили металеве тіло масою 100 г, нагріте до 100 °C. Після встановлення рівноваги температура стала 24 °C. Визнач питому теплоємність металу. Вважай, що c води = 4200 Дж/(кг·°C), втратами теплоти знехтуй.</p>
+<p>Відповідь: <input class="answer" id="s3b" type="number" step="any" placeholder="Дж/(кг·°C)"> <span class="unit">Дж/(кг·°C)</span></p>
+<details class="hint"><summary>💡 Підказка</summary><p>Теплота, отримана водою: Q = 0,3 · 4200 · (24 − 20). Ця теплота дорівнює за модулем теплоті, відданій металом: Q = c · 0,1 · (100 − 24).</p></details>
+</div></div>
+<div class="actions"><button class="btn" onclick="checkS3()">Перевірити станцію 3</button></div><div class="feedback" id="fb3" aria-live="polite"></div>
+</div></section>
+
+<section class="station" id="s4">
+<div class="station-head"><span class="pin">4</span> СТАНЦІЯ 4 — ФІНАЛЬНИЙ КОНТРОЛЬ</div>
+<div class="station-body">
+<span class="level">ФІНАЛЬНЕ ЗАВДАННЯ · 2 бали</span>
+<p><strong>Завдання 8.</strong> У посудині є 400 г води температурою 15 °C. Яку масу води температурою 75 °C потрібно долити, щоб отримати суміш температурою 30 °C? Втратами теплоти знехтуй.</p>
+<p>Відповідь: <input class="answer" id="s4a" type="number" step="any" placeholder="маса"> <span class="unit">г</span></p>
+<details class="hint"><summary>💡 Підказка до фіналу</summary><p>Запиши рівність: теплота, отримана холодною водою, дорівнює теплоті, відданій гарячою. Оскільки речовина однакова, питома теплоємність скорочується.</p></details>
+<div class="actions"><button class="btn orange" onclick="checkS4()">Завершити експедицію</button></div><div class="feedback" id="fb4" aria-live="polite"></div>
+</div></section>
+
+<section class="final">
+<h2>🏁 ШТАМП ПРИБУТТЯ — МОЯ РЕФЛЕКСІЯ</h2>
+<p>Тепловий баланс допомагає пояснити…</p>
+<textarea id="reflection" rows="2" style="width:100%;border:1px solid #b8d2e2;border-radius:9px;padding:10px;font:inherit" placeholder="Запиши власний висновок…"></textarea>
+<p class="small">Рефлексія не впливає на кількість балів, але допомагає усвідомити, чого ти навчився / навчилася.</p>
+<div class="actions no-print"><button class="btn" id="btnFinish" onclick="finishExpedition()">Підбити підсумки та надіслати вчителю</button><button class="btn secondary" onclick="showHistory()">Журнал результатів</button><button class="btn secondary" onclick="printCertificate()">Друкувати сертифікат</button><button class="btn secondary" onclick="resetAll()">Почати спочатку</button></div>
+<div id="finalFeedback" class="feedback" aria-live="polite"></div>
+</section>
+
+<details class="teacher-box" style="display: none;">
+<summary>🔐 Для вчителя: відповіді та журнал результатів</summary>
+<p><strong>Ключ відповідей:</strong></p>
+<ol>
+<li>Гарячіше тіло; однакова температура; Дж/(кг·°C).</li>
+<li>Гаряча вода — віддає; холодна вода — отримує; ложка в гарячому чаї — отримує; алгебраїчна сума — 0.</li>
+<li>50 °C.</li>
+<li>Близько 663 Дж/(кг·°C).</li>
+<li>Близько 133 г.</li>
+</ol>
+<p class="small">Оцінювання: станція 1 — 3 бали; станція 2 — 2 бали; станція 3 — 5 балів; станція 4 — 2 бали. Разом — 12 балів. Числові відповіді перевіряються з допуском округлення.</p>
+<div id="history" class="small">Натисніть «Журнал результатів», щоб переглянути збережені спроби на цьому пристрої.</div>
+<div class="actions"><button class="btn secondary" onclick="exportCSV()">Завантажити журнал CSV</button><button class="btn secondary" onclick="clearHistory()">Очистити журнал</button></div>
+</details>
+</main>
+<footer>★ ФІЗИКА · 8 КЛАС · ЕКСПЕДИЦІЯ ЗАВЕРШЕНА ★</footer>
+</div>
+<div id="certificate">
+<div class="seal">🏅</div>
+<div class="eyebrow">ФІЗИЧНА ЕКСПЕДИЦІЯ № 008</div>
+<h2>СЕРТИФІКАТ ДОСЛІДНИКА</h2>
+<p>Нагороджується</p><div class="cert-name" id="certName">Учасник експедиції</div>
+<p>за успішне проходження навчальної експедиції<br><strong>«Квиток у світ теплових явищ»</strong></p>
+<h2 id="certScore">— / 12 балів</h2>
+<p id="certGrade">Підсумкова оцінка: —</p>
+<p>Підтверджено знання з теми «Тепловий баланс»</p>
+<p id="certDate"></p>
+<p style="margin-top:35px">_________________________<br>Підпис учителя</p>
+</div>
+</div>
+<script>
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyIJ4LJAuVBZ8KGk4hIvWa6MbJ_OVZ0CQrLYPkNied-it733YEBw9Q1a8AKEjbYowrmgg/exec";
+
+const $=id=>document.getElementById(id);
+let stationScores={s1:null,s2:null,s3:null,s4:null};
+let isSubmitted=false;
+const maxScores={s1:3,s2:2,s3:5,s4:2};
+function selected(name){const el=document.querySelector('input[name="'+name+'"]:checked');return el?el.value:null}
+function num(id){return Number($(id).value)}
+function near(a,b,tol){return Number.isFinite(a)&&Math.abs(a-b)<=tol}
+function setFeedback(id,msg,ok){$(id).innerHTML=msg;$(id).className='feedback '+(ok?'good':'bad')}
+function updateScore(){
+ let total=Object.values(stationScores).reduce((a,v)=>a+(v||0),0);
+ $('scoreNow').textContent=Number(total.toFixed(2));
+ let done=Object.values(stationScores).filter(v=>v!==null).length;
+ $('progressFill').style.width=(done/4*100)+'%';
+ $('gradeNow').textContent='Оцінка: '+(done===4?Math.round(total):'—');
+}
+function checkS1(){
+ let ans=['b','a','b'],got=[selected('q1'),selected('q2'),selected('q3')];
+ if(got.some(v=>v===null)){setFeedback('fb1','Заповни всі три відповіді, а тоді перевір.',false);return}
+ let score=ans.filter((v,i)=>v===got[i]).length;stationScores.s1=score;updateScore();
+ setFeedback('fb1',`Правильно: ${score} із 3. ${score===3?'Чудово! Посадку дозволено.':'Переглянь пояснення та спробуй ще раз.'}`,score===3);
+}
+function checkS2(){
+ let vals=[$('s2a').value,$('s2b').value,$('s2c').value,$('s2d').value.trim()];
+ if(vals.some(v=>v==='')){setFeedback('fb2','Дай відповіді на всі пункти станції.',false);return}
+ let correct=[vals[0]==='give',vals[1]==='take',vals[2]==='take',near(Number(vals[3].replace(',','.')),0,0.001)];
+ let score=correct.filter(Boolean).length/4*2;stationScores.s2=score;updateScore();
+ setFeedback('fb2',`Правильних пунктів: ${correct.filter(Boolean).length} із 4. Нараховано ${score.toFixed(2)} / 2 бали.`,score===2);
+}
+function checkS3(){
+ let a=$('s3a').value.trim(),b=$('s3b').value.trim();
+ if(a===''||b===''){setFeedback('fb3','Заповни обидві числові відповіді.',false);return}
+ let ca=near(Number(a.replace(',','.')),50,0.5);
+ let cb=near(Number(b.replace(',','.')),663.16,8);
+ let score=(ca?2:0)+(cb?3:0);stationScores.s3=score;updateScore();
+ setFeedback('fb3',`Завдання 6: ${ca?'правильно':'перевір розрахунок'}. Завдання 7: ${cb?'правильно':'перевір рівняння теплового балансу'}. Нараховано ${score} / 5 балів.`,score===5);
+}
+function checkS4(){
+ let v=$('s4a').value.trim();if(v===''){setFeedback('fb4','Введи масу гарячої води у грамах.',false);return}
+ let ok=near(Number(v.replace(',','.')),133.33,2);stationScores.s4=ok?2:0;updateScore();
+ setFeedback('fb4',ok?'Правильно! Маса гарячої води — приблизно 133 г. Фініш досягнуто!':'Ще не зовсім. Перевір рівняння теплового балансу та одиниці маси.',ok);
+ if(ok)finishExpedition();
+}
+function gradeText(score){return Math.max(1,Math.min(12,Math.round(score)))}
+async function finishExpedition(){
+ if(Object.values(stationScores).some(v=>v===null)){ $('finalFeedback').textContent='Спочатку перевір відповіді на всіх чотирьох станціях.';return}
+ const name=$('studentName').value.trim();
+ const studentClass=$('studentClass').value.trim();
+ if(!name || !studentClass){
+  setFeedback('finalFeedback','Будь ласка, вкажи своє прізвище, ім’я та клас у верхній частині квитка перед відправкою!',false);
+  $('studentName').focus();
+  return;
+ }
+ const score=Number(Object.values(stationScores).reduce((a,v)=>a+v,0).toFixed(2));
+ const grade=gradeText(score);
+ const date=$('workDate').value||new Date().toISOString().slice(0,10);
+ const record={
+  name,
+  studentClass,
+  date,
+  score,
+  grade,
+  s1:stationScores.s1,
+  s2:stationScores.s2,
+  s3:stationScores.s3,
+  s4:stationScores.s4,
+  reflection:$('reflection').value.trim(),
+  stations:{...stationScores},
+  savedAt:new Date().toISOString()
+ };
+ let history=JSON.parse(localStorage.getItem('thermalExpeditionResults')||'[]');
+ history.push(record);localStorage.setItem('thermalExpeditionResults',JSON.stringify(history));
+ 
+ $('certName').textContent=name;$('certScore').textContent=score+' / 12 балів';$('certGrade').textContent='Підсумкова оцінка: '+grade+' балів';$('certDate').textContent='Дата: '+date;
+ $('certificate').style.display='block';
+
+ if(GOOGLE_SCRIPT_URL && GOOGLE_SCRIPT_URL.startsWith("https://script.google.com/")){
+  if(isSubmitted){
+   setFeedback('finalFeedback',`Результат уже надіслано вчителю! Підсумкова оцінка: <strong>${grade} балів</strong> (${score} / 12).`,true);
+   return;
+  }
+  const btn=$('btnFinish');
+  btn.disabled=true;
+  setFeedback('finalFeedback','⏳ Надсилання результатів до таблиці вчителя...',true);
+  try{
+   await fetch(GOOGLE_SCRIPT_URL,{
+    method:'POST',
+    mode:'no-cors',
+    headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify(record)
+   });
+   isSubmitted=true;
+   setFeedback('finalFeedback',`✅ Експедицію завершено! Результат: <strong>${score} / 12</strong> (Оцінка: <strong>${grade} балів</strong>) успішно надіслано в таблицю вчителя!`,true);
+  }catch(err){
+   setFeedback('finalFeedback',`⚠️ Результат збережено на пристрої (${score} / 12, оцінка ${grade}), але не вдалося надіслати в інтернет. Перевір зв'язок і натисни кнопку ще раз.`,false);
+  }finally{
+   btn.disabled=false;
+  }
+ } else {
+  setFeedback('finalFeedback',`Експедицію завершено! Результат: <strong>${score} / 12</strong>. Підсумкова оцінка: <strong>${grade} балів</strong>. Результат збережено на пристрої (URL таблиці ще не підключено).`,true);
+ }
+}
+function printCertificate(){if($('certificate').style.display!=='block'){alert('Спочатку завершіть експедицію та сформуйте сертифікат.');return}window.print()}
+function showHistory(){
+ let h=JSON.parse(localStorage.getItem('thermalExpeditionResults')||'[]');
+ if(!h.length){$('history').textContent='Журнал поки порожній.';return}
+ $('history').innerHTML='<strong>Збережені результати (цей браузер і пристрій):</strong><ol>'+h.map(r=>`<li>${escapeHtml(r.name)} (${escapeHtml(r.studentClass||'клас не вказано')}) — ${r.score}/12, оцінка ${r.grade}, ${r.date}</li>`).join('')+'</ol>';
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function exportCSV(){
+ let h=JSON.parse(localStorage.getItem('thermalExpeditionResults')||'[]');
+ if(!h.length){alert('Журнал порожній.');return}
+ const rows=[['Учень','Клас','Дата','Бали','Оцінка','Станція 1','Станція 2','Станція 3','Станція 4','Рефлексія'],...h.map(r=>[r.name,r.studentClass,r.date,r.score,r.grade,r.stations.s1,r.stations.s2,r.stations.s3,r.stations.s4,r.reflection||''])];
+ const csv='\uFEFF'+rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='rezultaty_teplovyi_balans.csv';a.click();URL.revokeObjectURL(a.href);
+}
+function clearHistory(){if(confirm('Очистити всі збережені результати на цьому пристрої?')){localStorage.removeItem('thermalExpeditionResults');showHistory()}}
+function resetAll(){
+ if(!confirm('Почати експедицію спочатку? Поточні введені відповіді буде очищено.'))return;
+ document.querySelectorAll('input[type=radio]').forEach(x=>x.checked=false);
+ ['s2a','s2b','s2c'].forEach(id=>$(id).value='');
+ ['s2d','s3a','s3b','s4a','reflection'].forEach(id=>$(id).value='');
+ stationScores={s1:null,s2:null,s3:null,s4:null};isSubmitted=false;updateScore();
+ ['fb1','fb2','fb3','fb4','finalFeedback'].forEach(id=>$(id).textContent='');
+ $('certificate').style.display='none';
+}
+$('workDate').value=new Date().toISOString().slice(0,10);
+</script>
+</body>
+</html>
